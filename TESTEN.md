@@ -1,11 +1,33 @@
-# In 5 Minuten testen
+# Testen auf deinem Rechner
 
-1. **FFmpeg installieren** (falls nicht vorhanden): Windows: `winget install ffmpeg`. Pruefen: `ffmpeg -version` muss 6.1 oder neuer sagen.
-2. **Repo klonen**, dann im Ordner: `pip install faster-whisper`
-3. **Claude Code im Repo-Ordner oeffnen** und schreiben: `Mach Shorts aus DEINVIDEO.mp4`
-4. Der Agent transkribiert lokal (ca. 20-30 s pro Videominute auf CPU) und schlaegt 3 Ausschnitte mit deutschen Titeln vor.
-5. Nummer waehlen, Caption-Texte pruefen, fertig: `short_final.mp4`.
+Gemessene Werte stammen von einer schwachen 2-Kern-CPU; dein Rechner ist vermutlich schneller. Rechne beim ersten Mal mit 15-30 Minuten inkl. Installationen, nicht mit 5.
 
-Beispiel-Output aus meinem Test (CC-BY-Testvideo "Farben im Terminal", media.ccc.de): siehe `short_demo.mp4` und `look.png` im Nachrichten-Anhang (nicht im Repo).
+## 1. Voraussetzungen installieren
 
-Wenn etwas nicht klappt: Fehlermeldung + `python3 vendor/ffmpeg-skill/scripts/_contract.py doctor` Ausgabe an mich.
+- **Claude Code** (falls noch nicht installiert): PowerShell oeffnen, dann
+  `irm https://claude.ai/install.ps1 | iex`
+  Danach neues Terminal, `claude --version` pruefen und einmal `claude` starten zum Einloggen mit deinem Claude-Konto (Pro reicht). Quelle: https://code.claude.com/docs/en/setup (Windows 10 1809+, 4 GB+ RAM; Git for Windows wird empfohlen).
+- **FFmpeg 6.1+**: `winget install ffmpeg`, danach neues Terminal und `ffmpeg -version` pruefen.
+- **Python 3.10+** und dann im Repo-Ordner: `pip install faster-whisper`
+  Beim ersten Lauf laedt faster-whisper das Sprachmodell herunter (einmalig, je nach Modell 0,5-1,5 GB).
+
+## 2. Erster Lauf
+
+1. Ein deutsches Video in den Ordner legen (oder Pfad merken).
+2. `claude` im Repo-Ordner starten und schreiben: `Mach Shorts aus <video>.mp4`
+3. Der Agent transkribiert lokal. Gemessen auf 2-Kern-CPU: ca. 20-35 Sekunden Rechenzeit pro Videominute (Modell `small`). CPU only; mit GPU deutlich schneller.
+4. Du bekommst 3 Ausschnitt-Vorschlaege mit deutschen Titeln, waehlst eine Nummer.
+5. Caption-Texte kommen zur Korrektur (Whisper macht Fehler, besonders bei Fachwoertern - bitte lesen, nicht blind rendern).
+6. Rendern: gemessen ca. 1-2 Minuten fuer einen 40-Sekunden-Short auf 2 Kernen.
+7. Ergebnis: `short_final.mp4` + Frame-Uebersicht zum Ansehen.
+
+## 3. Wenn etwas nicht klappt
+
+- `python3 vendor/ffmpeg-skill/scripts/_contract.py doctor` ausfuehren, Ausgabe + Fehlermeldung schicken.
+- Haeufig: ffmpeg aelter als 6.1, oder `claude`/`ffmpeg` nicht im PATH (neues Terminal oeffnen).
+
+## Bekannte Grenzen (ehrlich)
+
+- Getestet ist die Render-Pipeline (Transkript -> Cues -> Short) auf Linux. Windows-Pfade sind nach Doku vorgesehen, aber noch nicht auf deinem Geraet gelaufen.
+- Die Highlight-Auswahl durch Claude Code ist im Workflow vorgesehen, aber erst mit deinem ersten echten Lauf erprobt.
+- ASR-Qualitaet: bei nuscheliger Sprache/Dialekt steigt der Korrekturaufwand.

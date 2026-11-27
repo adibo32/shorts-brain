@@ -1,0 +1,17 @@
+# Attribution
+
+## Demo-Material (nicht Teil dieses Repos)
+
+Der Beispiel-Short (`short_demo.mp4`, wird separat geteilt, liegt NICHT im Repo) nutzt einen Ausschnitt aus:
+
+- **"Farben im Terminal"** von hartan, NoName e.V. "Chaotische Viertelstunde", 17.09.2026
+- Quelle: https://media.ccc.de/v/noname_ev-110824-farben-im-terminal
+- Aufzeichnung: https://cdn.media.ccc.de/contributors/noname_ev/h264-hd/import-110824-deu-Farben_im_Terminal_hd.mp4
+- Lizenz: **CC BY-SA 4.0** (https://creativecommons.org/licenses/by-sa/4.0/)
+
+Wird der Demo-Short veroeffentlicht, muss er unter CC BY-SA 4.0 mit dieser Namensnennung stehen. Fuer den internen Test ist die Nutzung unproblematisch.
+
+## Software
+
+- **ffmpeg-skill** in `vendor/ffmpeg-skill/`: MIT License, (c) kajisho5, https://github.com/kajisho5/ffmpeg-skill (Lizenztext: `vendor/ffmpeg-skill/LICENSE`)
+- **faster-whisper**: MIT License, https://github.com/SYSTRAN/faster-whisper

@@ -13,14 +13,15 @@ Deutsches Langvideo rein, fertige 9:16-Shorts mit deutschen Karaoke-Captions rau
 - Claude Code (die Highlight-Vorschlaege macht der Agent, laeuft ueber dein bestehendes Claude-Konto)
 - `pip install faster-whisper` (Transkription laeuft auf CPU; GPU beschleunigt, ist aber nicht noetig)
 
-## Schnellstart (5 Minuten)
+## Status (ehrlich)
 
-```bash
-git clone <dieses-repo> && cd shorts-brain
-pip install faster-whisper
-```
+- **Getestet:** die lokale Render-Pipeline (Transkription -> Cues -> Cut -> 9:16 -> Karaoke-Captions -> Lautstaerke) ist einmal komplett durchgelaufen und das Ergebnis wurde visuell geprueft (Demo: `short_demo.mp4`, siehe ATTRIBUTION.md).
+- **Noch nicht erprobt:** die Highlight-Auswahl durch Claude Code im echten Zusammenspiel - die passiert erst bei deinem ersten Lauf auf deinem Rechner.
+- **Windows:** Anleitung liegt bei (TESTEN.md), ist aber noch nicht auf einem Windows-Geraet durchgelaufen.
 
-Dann in Claude Code im Repo-Ordner:
+## Schnellstart
+
+Details und Voraussetzungen: **TESTEN.md**. Kurzfassung: Claude Code installiert, FFmpeg 6.1+ im PATH, `pip install faster-whisper`, dann in Claude Code im Repo-Ordner:
 
 > Mach Shorts aus meinem-video.mp4
 
