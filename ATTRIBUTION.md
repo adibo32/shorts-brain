@@ -13,5 +13,5 @@ Wird der Demo-Short veroeffentlicht, muss er unter CC BY-SA 4.0 mit dieser Namen
 
 ## Software
 
-- **ffmpeg-skill** in `vendor/ffmpeg-skill/`: MIT License, (c) kajisho5, https://github.com/kajisho5/ffmpeg-skill (Lizenztext: `vendor/ffmpeg-skill/LICENSE`)
+- **ffmpeg-skill** in `vendor/ffmpeg-skill/`: MIT License, (c) kajisho5, https://github.com/kajisho5/ffmpeg-skill (Lizenztext: `vendor/ffmpeg-skill/LICENSE`). Auf das lauffaehige Skill-Paket verschlankt: Upstream-Entwicklungsdateien (CI-Konfiguration, Evals, Fuzzing, Editor-Plugins) und Beispielmedien wurden entfernt; Skripte, Doku, Referenzen, Templates, Beispiele und Tests sind unveraendert.
 - **faster-whisper**: MIT License, https://github.com/SYSTRAN/faster-whisper
