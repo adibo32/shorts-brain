@@ -1,0 +1,4 @@
+__pycache__/
+smoke_out/
+.render_tmp/
+*.pyc

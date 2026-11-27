@@ -8,10 +8,21 @@ Gemessene Werte stammen von einer schwachen 2-Kern-CPU; dein Rechner ist vermutl
   `irm https://claude.ai/install.ps1 | iex`
   Danach neues Terminal, `claude --version` pruefen und einmal `claude` starten zum Einloggen mit deinem Claude-Konto (Pro reicht). Quelle: https://code.claude.com/docs/en/setup (Windows 10 1809+, 4 GB+ RAM; Git for Windows wird empfohlen).
 - **FFmpeg 6.1+**: `winget install ffmpeg`, danach neues Terminal und `ffmpeg -version` pruefen.
-- **Python 3.10+** und dann im Repo-Ordner: `pip install faster-whisper`
+- **Git for Windows**: von https://git-scm.com/download/win (wird von Claude Code empfohlen und liefert Git Bash).
+- **Python 3.10+**: von https://www.python.org/downloads/ - im Installer unbedingt den Haken **"Add python.exe to PATH"** setzen. Danach im Repo-Ordner: `pip install faster-whisper`
   Beim ersten Lauf laedt faster-whisper das Sprachmodell herunter (einmalig, je nach Modell 0,5-1,5 GB).
 
-## 2. Erster Lauf
+## 2. Schnelltest ohne Claude (2 Minuten)
+
+Prueft die komplette Render-Kette ohne Claude und ohne Sprachmodell:
+
+```
+python scripts/smoke_test.py
+```
+
+Erfolg ist die Zeile `SMOKE TEST PASS`. Danach liegt unter `smoke_out/short_final.mp4` ein Beispiel-Short mit deutschen Test-Captions.
+
+## 3. Erster Lauf
 
 1. Ein deutsches Video in den Ordner legen (oder Pfad merken).
 2. `claude` im Repo-Ordner starten und schreiben: `Mach Shorts aus <video>.mp4`
@@ -21,7 +32,7 @@ Gemessene Werte stammen von einer schwachen 2-Kern-CPU; dein Rechner ist vermutl
 6. Rendern: gemessen ca. 1-2 Minuten fuer einen 40-Sekunden-Short auf 2 Kernen.
 7. Ergebnis: `short_final.mp4` + Frame-Uebersicht zum Ansehen.
 
-## 3. Wenn etwas nicht klappt
+## 4. Wenn etwas nicht klappt
 
 - `python3 vendor/ffmpeg-skill/scripts/_contract.py doctor` ausfuehren, Ausgabe + Fehlermeldung schicken.
 - Haeufig: ffmpeg aelter als 6.1, oder `claude`/`ffmpeg` nicht im PATH (neues Terminal oeffnen).
