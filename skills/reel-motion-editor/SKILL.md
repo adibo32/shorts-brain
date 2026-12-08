@@ -1,6 +1,6 @@
 ---
-name: "reel-motion-editor"
-description: "Edit a vertical talking-head video (Reel/TikTok/Short) in editorial motion-graphics style: big words behind the person, studio card, scan, B-roll, SFX, Arabic karaoke captions."
+name: reel-motion-editor
+description: Edit a vertical talking-head video (Reel / TikTok / Short) in a premium editorial motion-graphics style - huge words that appear BEHIND the person, a studio card with the raw clip next to the edit, a glowing body scan, line wipes, framed posters and photo cards, B-roll, zoom punches, sound effects and karaoke Arabic captions. Use when someone uploads a talking video and asks for an edit, motion graphics, "مونتاج", "موشن جرافيك" or a before/after.
 ---
 
 # Reel motion editor
@@ -8,8 +8,6 @@ description: "Edit a vertical talking-head video (Reel/TikTok/Short) in editoria
 Turns a plain talking video into a polished editorial reel. Everything is drawn in Python (Pillow + numpy + OpenCV),
 the person is cut out with a small segmentation model (so words can sit behind them), and ffmpeg encodes the result.
 It runs inside Claude's sandbox with no browser. Arabic and English both work.
-
-NOTE: This skill depends on bundled files (scripts/cut.py, timing.py, render.py, compare.py, sfx.py, mg.py, matte.py, editorial.py, fonts/, models/person_seg.onnx, assets/emoji/). They must be available in the skill folder (upload the full reel-motion-editor.zip) for the commands below to work.
 
 Two looks:
 - **Editorial (default):** warm terracotta words behind the person, light studio canvas, raw clip in grey beside the edit.
